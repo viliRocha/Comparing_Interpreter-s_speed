@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# Mesure execution time
+start=$(date +%s%N)
+
+#Mesures execution time in seconds
+#time put_in_order
+
 # Read the file contents
 content=$(<./data/1000_nums.txt)
 
@@ -7,27 +13,32 @@ content=$(<./data/1000_nums.txt)
 clean_content=$(echo "$content" | sed 's/[][]//g' | tr -d ',')
 
 # Function to sort numbers in increasing order using awk
-put_in_order() {
-    # Converting the array to a format suitable for awk
-    
-    # Using awk "sort" 
-    # sorted_numbers=$(echo $content | awk '{for(i=1;i<=NF;i++) print $i}' | sort -n)
 
-    # without awk sort (Adding + 0 in if (a[i] + 0 > a[j] + 0) forces awk to treat them as floats)
-    sorted_numbers=$(printf "%s\n" $clean_content | awk '{a[NR] = $0} END {for (i = 1; i <= NR; i++) for (j = i + 1; j <= NR; j++) if (a[i] + 0 > a[j] + 0) {temp = a[i]; a[i] = a[j]; a[j] = temp} for (i = 1; i <= NR; i++) print a[i]}')
+# Using awk "sort" 
+# sorted_numbers=$(echo $content | awk '{for(i=1;i<=NF;i++) print $i}' | sort -n)
+sorted_numbers=$(printf "%s\n" $clean_content | awk '
+{
+    a[NR] = $0 + 0
 }
+END {
+    for (i = 2; i <= NR; i++) {
+        current = a[i]
+        j = i - 1
+        while (j >= 1 && a[j] > current) {
+            a[j + 1] = a[j]
+            j--
+        }
+        a[j + 1] = current
+    }
+    for (i = 1; i <= NR; i++) {
+        print a[i]
+    }
+}')
 
-#Mesures execution time in seconds
-#time put_in_order
-
-# Mesure execution time
-start=$(date +%s%3N)
-put_in_order
-end=$(date +%s%3N)
-runtime=$((end - start))    # execution time in milliseconds
-
-# Show ordered numbers
 echo "Ordered numbers: ${sorted_numbers[@]}"
 
-# Exhibit execution time
+end=$(date +%s%3N)
+
+runtime=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.4f", (e - s) / 1000000 }')
+
 echo "Code executed in: $runtime milliseconds"

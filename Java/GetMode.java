@@ -10,6 +10,8 @@ import java.text.DecimalFormat;
 
 public class GetMode {
     public static void main(String[] args) {
+        long startTime = System.nanoTime();
+
         ArrayList<Double> values = new ArrayList<>();
         
         try {
@@ -38,12 +40,18 @@ public class GetMode {
         }
         
         System.out.println("Mode: " + getMode(values));
+        long endTime = System.nanoTime();
+
+        double duration = (endTime - startTime) / 1000000.00;  // get time in milliseconds.
+
+        // Defines number of decimals, in this case, 3
+        DecimalFormat df = new DecimalFormat("#.###");
+        String formattedNum = df.format(duration);
+        System.out.println("Code executed in: " + formattedNum + " ms");
     }
 
     // Gets mode numbers in array
     public static String getMode(ArrayList<Double> mod) {
-        long startTime = System.nanoTime();
-
         HashMap<Double, Integer> frequency = new HashMap<>();
         int bgstFreq = 1;
         ArrayList<Double> modeVals = new ArrayList<>();
@@ -59,14 +67,6 @@ public class GetMode {
             }
         }
 
-        long endTime = System.nanoTime();
-        double duration = (endTime - startTime) / 1000000.00;  // get time in milliseconds.
-
-        // Defines number of decimals, in this case, 3
-        DecimalFormat df = new DecimalFormat("#.###");
-        String formattedNum = df.format(duration);
-        System.out.println("Code executed in: " + formattedNum + " ms");
-
-        return String.join(", ", modeVals.stream().map(String::valueOf).toArray(String[]::new));
+         return String.join(", ", modeVals.stream().map(String::valueOf).toArray(String[]::new));
     }
 }

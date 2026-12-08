@@ -1,7 +1,7 @@
 # Function to calculate the mode
 func get_mode(values) {
     const frequency = {} # Array to store the frequency
-    var bgst_freq = 0    # Maximum frequency
+    var bgst_freq = 1    # Maximum frequency
     const mode_vals = [] # Array to store the modes
     var mode_count = 0   # Mode counter
 
