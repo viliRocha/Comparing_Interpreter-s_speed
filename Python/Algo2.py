@@ -34,8 +34,11 @@ def get_mode(mod):
     return mode_vals
 
 mode_result = get_mode(nums_array)
+
+print('Mode:', mode_result)
+
 end_time = time.time()
 
 total_time = (end_time - start_time) * 1000  # Convert to milliseconds
 
-print('Mode:', mode_result, f"\n Executed in: {total_time:.4f} ms")
+print(f"\n Executed in: {total_time:.4f} ms")

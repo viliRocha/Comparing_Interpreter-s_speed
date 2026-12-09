@@ -1,30 +1,26 @@
-# Base image
-FROM python:3.13.2-slim
+# Imagem oficial do Python
+FROM python:3.15-slim
 
-# Atualizar os pacotes e instalar dependências necessárias
+# Evitar arquivos .pyc e habilitar logs em tempo real
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Instala git e dependências básicas necessárias para features do Dev Container
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     wget \
+    git \
+    ca-certificates \
+    sudo \
     && rm -rf /var/lib/apt/lists/*
 
-# Baixar e instalar o get-pip.py para garantir que o pip esteja instalado
-WORKDIR /tmp
-RUN wget https://bootstrap.pypa.io/get-pip.py && \
-    python3 get-pip.py && \
-    rm get-pip.py
 
-# Configurar o PATH para incluir o diretório do pip
-ENV PATH="/usr/local/bin:${PATH}"
+# Atualizar pip e instalar dependências
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir gspread
 
-# Verificar a instalação do pip
-RUN pip3 --version
-
-# Copiar o código do projeto para o contêiner
-WORKDIR /app
 COPY . /app
 
-# Instalar dependências Python
-RUN pip3 install --no-cache-dir gspread
+# Executar aplicação
+CMD ["python"]
 
-# Comando padrão para o contêiner (opcional)
-CMD ["python", "exec_time_organizer.py"]

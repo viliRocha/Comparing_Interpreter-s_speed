@@ -6,7 +6,7 @@ import time
 start_time = time.time()
 
 # Read the file and process the numbers
-with open("./data/250_nums.txt", "r") as file:
+with open("./data/1000_nums.txt", "r") as file:
     content = file.read()
     nums_array = (
         content.replace("[", "")  # Remove the opening barcket
@@ -27,8 +27,10 @@ def put_in_order(values):
     values[j + 1] = num
 
 mode_result = put_in_order(nums_array)
-end_time = time.time()
 
+print(nums_array)
+
+end_time = time.time()
 total_time = (end_time - start_time) * 1000  # Convert to milliseconds
 
-print(nums_array, f"\n Executed in: {total_time}ms")
+print(f"\n Executed in: {total_time}ms")

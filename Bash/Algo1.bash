@@ -37,7 +37,7 @@ END {
 
 echo "Ordered numbers: ${sorted_numbers[@]}"
 
-end=$(date +%s%3N)
+end=$(date +%s%N)
 
 runtime=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.4f", (e - s) / 1000000 }')
 

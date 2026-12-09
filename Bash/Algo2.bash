@@ -3,7 +3,7 @@
 start=$(date +%s%N)
 
 # Read the file contents
-content=$(<./data/1000_nums.txt)
+content=$(<./data/250_nums.txt)
 
 # Remove brackets and commas (need to be a space-separated string for AWK)
 clean_content=$(echo "$content" | sed 's/[][]//g' | tr -d ',')
@@ -36,4 +36,4 @@ printf "%s\n" "$vals_mode"
 end=$(date +%s%N)
 runtime=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.4f", (e - s) / 1000000 }')
 
-echo "Code executed in: $runtime ms
+echo "Code executed in: $runtime ms"

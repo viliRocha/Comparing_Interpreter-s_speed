@@ -1,27 +1,39 @@
 {
   "name": "Ubuntu",
   "build": {
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    "context": ".."
   },
   "features": {
-    "ghcr.io/devcontainers/features/node:1": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
+    "ghcr.io/devcontainers/features/ruby:2": {
       "version": "latest"
     }
   },
   "customizations": {
     "vscode": {
       "settings": {
-        "terminal.integrated.shell.linux": "/bin/bash"
-      }
+        "editor.formatOnSave": true
+      },
+      "extensions": [
+        "Shopify.ruby-lsp",
+        "castwide.solargraph",
+        "ms-python.python"
+      ]
     }
   },
-  "postCreateCommand": "npm install"
+  "forwardPorts": [
+    3000
+  ],
+  "remoteUser": "vscode"
 }
 // Remove old containers
 // docker container prune -f
-
 // Remove old images
 // docker image prune -a -f
-
 // Remove old volumes
 // docker volume prune -f

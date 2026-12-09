@@ -18,7 +18,7 @@ end
 result = Benchmark.measure do
   numsArray = []
 
-  File.open("./data/1000_nums.txt", "r") do |file|
+  File.open("./data/50_nums.txt", "r") do |file|
     content = file.read
     numsArray = content
                   .gsub("[", "") # Remove the opening barcket
@@ -31,4 +31,4 @@ result = Benchmark.measure do
     print(numsArray)
 end
 
-puts " \n Execution time: #{result.real} milliseconds"
+puts " \n Execution time: #{result.real * 1000} milliseconds"
