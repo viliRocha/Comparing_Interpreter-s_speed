@@ -1,35 +1,19 @@
 {
   "name": "Ubuntu",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  "image": "mcr.microsoft.com/vscode/devcontainers/javascript-node:latest",
   "features": {
-    "ghcr.io/devcontainers/features/common-utils:2": {
-      "username": "vscode",
-      "userUid": "1000",
-      "userGid": "1000"
-    },
-    "ghcr.io/devcontainers/features/ruby:2": {
-      "version": "latest"
-    }
+    "node": "latest"
   },
+  // Configure tool-specific properties.
   "customizations": {
     "vscode": {
       "settings": {
-        "editor.formatOnSave": true
-      },
-      "extensions": [
-        "Shopify.ruby-lsp",
-        "castwide.solargraph",
-        "ms-python.python"
-      ]
+        "terminal.integrated.shell.linux": "/bin/bash"
+      }
     }
   },
-  "forwardPorts": [
-    3000
-  ],
-  "remoteUser": "vscode"
+  "postCreateCommand": "npm install"
+  //"remoteUser": "vscode"
 }
 // Remove old containers
 // docker container prune -f

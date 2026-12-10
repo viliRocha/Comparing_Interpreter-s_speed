@@ -7,7 +7,6 @@ const content = readFileSync("./data/1000_nums.txt", "utf-8");
 
 // Function to sort numbers in ascending order
 function put_in_order(nums) {
-  console.time('Sorting time');
   
   for (let i = 1; i < nums.length; i++) {
     let current = nums[i];
@@ -20,8 +19,7 @@ function put_in_order(nums) {
     
     nums[j + 1] = current;
   }
-  
-  console.timeEnd('Sorting time');
+
   return nums;
 }
 

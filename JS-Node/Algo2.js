@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 
 console.time('code executed in');
 
-const content = readFileSync("./data/1000_nums.txt", "utf-8");
+const content = readFileSync("./data/50_nums.txt", "utf-8");
 
 //  Gets mode numbers in array
 function get_mode(values) {
