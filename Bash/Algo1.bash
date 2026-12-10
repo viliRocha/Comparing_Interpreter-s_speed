@@ -7,7 +7,7 @@ start=$(date +%s%N)
 #time put_in_order
 
 # Read the file contents
-content=$(<./data/1000_nums.txt)
+content=$(<./data/50_nums.txt)
 
 # Remove brackets and commas (need to be a space-separated string for AWK)
 clean_content=$(echo "$content" | sed 's/[][]//g' | tr -d ',')

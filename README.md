@@ -1,3 +1,5 @@
+<!--hyperfine --runs 10 --export-csv temp.csv "node ./JS-Node/Algo1.js" && node -e 'const fs = require("fs"); const lines = fs.readFileSync("temp.csv", "utf8").trim().split("\n"); const res = [lines[0], ...lines.slice(1).map(l => { const c = l.split(","); return [c[0], ...c.slice(1).map(n => (parseFloat(n) * 1000).toFixed(4))].join(","); })]; fs.writeFileSync("resultados_um.csv", res.join("\n")); fs.unlinkSync("temp.csv");'>
+
 # Performance Comparison of Interpreted Languages
 
 ## Introduction

@@ -4,7 +4,7 @@ import time
 start_time = time.time()
 
 # Read the file and process the numbers
-with open("./data/1000_nums.txt", "r") as file:
+with open("./data/50_nums.txt", "r") as file:
     content = file.read()
     nums_array = (
         content.replace("[", "")  # Remove the opening bracket

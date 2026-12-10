@@ -1,19 +1,32 @@
 {
-  "name": "Ubuntu",
-  "image": "mcr.microsoft.com/vscode/devcontainers/javascript-node:latest",
-  "features": {
-    "node": "latest"
+  "name": "Python + Node",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
   },
-  // Configure tool-specific properties.
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "latest"
+    }
+  },
   "customizations": {
     "vscode": {
       "settings": {
-        "terminal.integrated.shell.linux": "/bin/bash"
-      }
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-python.python"
+      ]
     }
   },
-  "postCreateCommand": "npm install"
-  //"remoteUser": "vscode"
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y hyperfine",
+  "remoteUser": "vscode"
 }
 // Remove old containers
 // docker container prune -f
