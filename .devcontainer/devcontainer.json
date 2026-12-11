@@ -1,33 +1,20 @@
 {
-  "name": "Python + Node",
+  "name": "Benchmark Interpreters Environment",
   "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
+    "dockerfile": "Dockerfile"
   },
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "username": "vscode",
-      "userUid": "1000",
-      "userGid": "1000"
-    },
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "latest"
+      "userUid": "automatic",
+      "userGid": "automatic"
     }
   },
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "editor.formatOnSave": true,
-        "terminal.integrated.defaultProfile.linux": "bash"
-      },
-      "extensions": [
-        "ms-python.python"
-      ]
-    }
-  },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y hyperfine",
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "postCreateCommand": "bash --version && node -v && python3 --version && ruby -v && java -version && hyperfine --version"
 }
+
+
 // Remove old containers
 // docker container prune -f
 // Remove old images

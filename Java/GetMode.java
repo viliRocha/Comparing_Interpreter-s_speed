@@ -15,7 +15,7 @@ public class GetMode {
         ArrayList<Double> values = new ArrayList<>();
         
         try {
-            File txtFile = new File("./data/1000_nums.txt");
+            File txtFile = new File("../data/1000_nums.txt");
             Scanner rawContent = new Scanner(txtFile);
         
             while (rawContent.hasNextLine()) {

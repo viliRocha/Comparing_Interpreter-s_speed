@@ -1,2 +1,0 @@
-command,mean,stddev,median,user,system,min,max
-python ./Python/Algo2.py,14.3757,1.0941,14.6045,11.4866,2.6788,12.6734,15.8553
