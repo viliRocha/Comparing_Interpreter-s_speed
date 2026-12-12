@@ -110,7 +110,11 @@ hyperfine --runs 10 --export-csv temp.csv "<command>" && node -e '
 
 <br>
 
-Additionally, as a complement to our performance testing, we’ve implemented an algorithm that checks whether a given matrix is an identity matrix, which we used to compare the efficiency of different versions of our interpreter:
+Additionally, as a complement to our performance testing, we’ve implemented an algorithm that checks whether a given matrix is an identity matrix, which we used to compare the efficiency of different versions of our interpreter.
+
+> **Note:** Hyperfine was omitted here because earlier Çb releases ran on different Bun versions (TypeScript runtime used to run Çb's interpreter code); Çb's internal timer was used instead to isolate interpreter performance.
+
+<br>
 
 **Figure 7** - Comparison of execution time between different versions of Çb when verifying the identity of a 3x3 matrix.
 

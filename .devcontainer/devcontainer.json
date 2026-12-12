@@ -5,12 +5,12 @@
   },
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
-      "username": "vscode",
+      "username": "ubuntu",
       "userUid": "automatic",
       "userGid": "automatic"
     }
   },
-  "remoteUser": "vscode",
+  "remoteUser": "ubuntu",
   "postCreateCommand": "bash --version && node -v && python3 --version && ruby -v && java -version && hyperfine --version"
 }
 
